@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'" />
+  <title>Tidal Agent</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="titlebar">
+    <span id="filename">no file open</span>
+    <span id="connection-status" class="disconnected">disconnected</span>
+  </div>
+
+  <div id="layout">
+
+    <div id="editor-pane">
+      <div id="launch-overlay">
+        <button id="open-btn">open .tidal file</button>
+      </div>
+      <div id="editor">
+        <div id="line-numbers"></div>
+        <textarea id="code-content" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+      </div>
+    </div>
+
+    <div id="side-panel">
+      <div id="agent-status" class="status-idle">
+        <span id="status-dot"></span>
+        <span id="status-text">idle</span>
+      </div>
+
+      <div id="messages"></div>
+
+      <div id="input-area">
+        <textarea id="chat-input" placeholder="ask the agent..." rows="3" disabled></textarea>
+        <button id="send-btn" disabled>send</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="renderer.js"></script>
+</body>
+</html>
