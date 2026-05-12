@@ -26,6 +26,29 @@ The agent outputs a modified line by calling the appropriate tool functions — 
 
 ---
 
+## Agentic Flow
+
+Two agents handle all requests. The harness controls routing between them — agents never iterate on themselves.
+
+**Agent 1 (Router + Intent Decomposer)** classifies the request, handles simple modifications entirely, and for creative requests identifies what instruments could produce the desired sound before handing off to Agent 2.
+
+**Agent 2 (Creative Engine)** receives Agent 1's instrument list and fires parallel RAG calls to look up syntax constraints and valid parameter ranges. Its primary job is parameter selection — it can expand the instrument list if needed but works from what Agent 1 identified.
+
+### Three Scenarios
+
+**`creation`** — no line number specified  
+Agent 1 builds a skeleton and identifies instrument candidates. Assembler validates the skeleton. Harness routes into the `complex_modification` path — Agent 2 handles creative layering from there.
+
+**`simple_modification`** — line number present, syntactic request  
+Agent 1 emits modification function calls. Assembler applies them. Agent 2 is never called.
+
+**`complex_modification`** — line number present, open-ended or creative request  
+Agent 1 reads the line, parses intent, identifies instrument candidates. Agent 2 takes the handoff.
+
+`creation` collapses into `complex_modification` once the skeleton exists — same code path from that point forward.
+
+---
+
 ## Tool / Function Calls
 
 The agent operates via explicit tool calls, not free-form output:
